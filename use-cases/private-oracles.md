@@ -67,13 +67,7 @@ When oracles aggregate data from multiple institutional sources, data providers 
 
 ## 5) Recommended Approaches
 
-Covered by [Private Oracles](../approaches/approach-private-oracles.md), which compares private information retrieval, TEE-served encrypted queries and batched delivery with anchored provenance, with a 10-row comparison matrix, persona perspectives and a conditional recommendation. Going forward, assumption is oracles should be default private.
-
-Consider:
-- Private information retrieval (PIR) techniques
-- Encrypted query mechanisms
-- Aggregated data delivery (hide individual queries in batches)
-- Consent receipts anchored on-chain for data-use agreements
+See [Approach: Private Oracles](../approaches/approach-private-oracles.md): TEE-served encrypted queries by default, private information retrieval when the operator must not learn which record is read, and batched delivery with anchored provenance for provider licensing and consent. Going forward, assumption is oracles should be default private.
 
 ## 6) Open Questions
 
