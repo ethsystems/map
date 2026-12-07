@@ -67,11 +67,7 @@ Registry updates (new entries, status changes, revocations) must be auditable wi
 
 ## 5) Recommended Approaches
 
-Approach TBD. Key architectural considerations:
-
-- Merkle-tree-based registries: entries stored as leaves, proofs for individual lookups without revealing siblings
-- Encrypted state with scoped decryption: registry state encrypted, viewing keys scoped by role (operator, regulator, entry owner)
-- Cross-border attestation bridges: foreign registry queries answered with attestations, not raw data
+See [Approach: Private Registry](../approaches/approach-private-registry.md): a sparse Merkle registry with selective proofs by default, encrypted registry state with scoped viewing keys when entry contents are the sensitive asset, and a cross-border attestation bridge as a layer for foreign queries.
 
 ## 6) Open Questions
 
