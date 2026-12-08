@@ -30,7 +30,7 @@ iExec provides privacy-preserving computation, data governance, and trusted exec
 
 Smart contracts emit task requests that are matched via the iExec marketplace. A worker node executes the task inside a **Trusted Execution Environment**. A cryptographic attestation proves the expected code was executed inside a genuine secure enclave; the verified result is returned on-chain.
 
-Core components include PoCo (Proof-of-Contribution), TEE-enabled worker nodes (Intel SGX), a decentralized marketplace for compute, data, and applications, on-chain verification.
+Core components include PoCo (Proof-of-Contribution), TEE-enabled nodes running Intel TDX Trust Domains, a decentralized marketplace for compute, data, and applications, on-chain verification.
 
 ## Privacy domains
 
@@ -47,8 +47,8 @@ Core components include PoCo (Proof-of-Contribution), TEE-enabled worker nodes (
 
 ## Technical details
 
-- Ethereum-compatible, live on mainnet
-- Intel SGX-based TEE infrastructure
+- EVM-compatible, live on Arbitrum mainnet
+- Intel TDX-based TEE infrastructure (VM-level Trust Domains); Intel SGX/SCONE support removed in 2026
 - JavaScript / TypeScript SDKs and smart contract integration tooling
 - Decentralized task marketplace
 
@@ -62,10 +62,8 @@ Core components include PoCo (Proof-of-Contribution), TEE-enabled worker nodes (
 
 ## Risks and open questions
 
-- Reliance on hardware security assumptions (Intel SGX trust model)
+- Reliance on hardware security assumptions (Intel TDX trust model)
 - Centralization considerations around TEE hardware supply
-- Workloads requiring GPUs or specialized hardware accelerators cannot run inside SGX enclaves
-- Very large memory workloads are constrained by enclave memory limits
 
 ## Links
 
