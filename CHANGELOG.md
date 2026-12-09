@@ -4,6 +4,7 @@ All notable changes to the EthSystems Map are documented here.
 
 ## [Unreleased]
 
+- fix(vendor): [iExec](vendors/iexec.md) moves from Intel SGX to Intel TDX Trust Domains and Arbitrum mainnet, after iExec removed SGX/SCONE support in April 2026; drops two SGX-only risk lines ([#228](https://github.com/ethsystems/map/pull/228))
 - feat(approach): [Private Oracles](approaches/approach-private-oracles.md), filling the "Approach TBD" gap on [Private Oracles](use-cases/private-oracles.md). Compares private information retrieval (concept), TEE-served encrypted queries (documented) and batched delivery with anchored provenance (documented). ([#227](https://github.com/ethsystems/map/pull/227))
 - feat(approach): [Private Read](approaches/approach-private-read.md), filling the "Approach TBD" gap on [Private Read](use-cases/private-read.md). Compares institution-run nodes (production), TEE-hosted private RPC (documented) and obfuscated aggregate reads (concept). ([#227](https://github.com/ethsystems/map/pull/227))
 - feat(approach): [Private Registry](approaches/approach-private-registry.md), filling the "Approach TBD" gap on [Private Registry](use-cases/private-registry.md). Compares a sparse Merkle registry with selective proofs (documented) and encrypted registry state with scoped viewing keys (documented), with a cross-border attestation bridge (concept) as a layer over either. ([#227](https://github.com/ethsystems/map/pull/227))
