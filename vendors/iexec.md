@@ -48,7 +48,7 @@ Core components include PoCo (Proof-of-Contribution), TEE-enabled nodes running 
 ## Technical details
 
 - EVM-compatible, live on Arbitrum mainnet
-- Intel TDX-based TEE infrastructure (VM-level Trust Domains); Intel SGX/SCONE support removed in 2026
+- Intel TDX-based TEE infrastructure (VM-level Trust Domains)
 - JavaScript / TypeScript SDKs and smart contract integration tooling
 - Decentralized task marketplace
 
