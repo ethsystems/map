@@ -138,6 +138,8 @@ example_vendors: [railgun]
 
 **Implementation notes:** PoC implemented as a UTXO model with Noir / UltraHonk; dual-key (spending + viewing) architecture; attestation-gated entry via zero-knowledge proof of KYC Merkle inclusion (depth 20, ~1M participants). Multi-token transfers require same-token circuit constraints, so per-token pools are the working assumption.
 
+**Specifications:** [2/SHIELDED-POOL](https://specs.ethsystems.org/2/) · [3/ATTESTED-POOL](https://specs.ethsystems.org/3/)
+
 #### Benchmarks
 
 | Operation          | Value                      |
