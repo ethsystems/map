@@ -71,6 +71,7 @@ Pending transfers and compliance actions (freezes, blocklist updates) are visibl
 ## 7) Notes And Links
 
 - **Standards & Infrastructure:** [ERC‑7573](https://ercs.ethereum.org/ERCS/erc-7573) · [ERC‑3643](https://eips.ethereum.org/EIPS/eip-3643) · [ERC‑5564 Stealth Addresses](https://eips.ethereum.org/EIPS/eip-5564) · [Aztec](https://docs.aztec.network/) · [Zama fhEVM](https://www.zama.org/post/confidential-erc-20-tokens-using-homomorphic-encryption) · [Fhenix](https://www.fhenix.io/)
+- **Specifications:** [2/SHIELDED-POOL](https://specs.ethsystems.org/2/)
 - **Regulatory Frameworks (jurisdiction-specific):** see [jurisdiction](../jurisdictions/)
 - **Technical Note on Privacy:** FHE implementations (Fhenix, Zama fhEVM) encrypt data-in-use providing **confidentiality** but **not unlinkability**. To hide address linkage and prevent transaction graph analysis, combine with **[ERC-5564 Stealth Addresses](https://eips.ethereum.org/EIPS/eip-5564)** or equivalent unlinkability mechanisms.
 
