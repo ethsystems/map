@@ -6,8 +6,8 @@ description: "Migrate privacy and authentication to PQ-safe foundations before h
 
 ## TLDR
 
-- A Cryptographically Relevant Quantum Computer (CRQC) breaks ECDSA, BLS, ECDH, Groth16, PLONK/KZG; Ethereum consensus, execution, and application privacy layers all affected.
-- Harvest Now, Decrypt Later (HNDL) means confidentiality-critical applications face urgency now, even though CRQC is years away.
+- A quantum computer, or a classical attack on 256-bit elliptic curves, breaks ECDSA, BLS, ECDH, Groth16 and PLONK/KZG; Ethereum consensus, execution, and application privacy layers all affected. The classical case may come first. Plan for both.
+- Harvest Now, Decrypt Later (HNDL) means confidentiality-critical applications face urgency now.
 - Hash-based and lattice-based primitives provide migration paths; STARKs are already PQ-safe.
 
 ## PQ Threat Landscape
@@ -51,7 +51,7 @@ Assumptions and schemes with no known quantum speedup. These form the basis for 
 
 | Assumption Family     | Hardness Problem                                                   | Representative Schemes             | NIST Status                  | Notes                                                                                |
 | --------------------- | ------------------------------------------------------------------ | ---------------------------------- | ---------------------------- | ------------------------------------------------------------------------------------ |
-| Lattice-based         | Learning With Errors (LWE), Ring-LWE, Short Integer Solution (SIS) | ML-KEM (Kyber), ML-DSA (Dilithium) | Standardized (FIPS 203, 204) | Primary PQ replacement for key exchange and signatures                               |
+| Lattice-based         | Learning With Errors (LWE), Ring-LWE, Short Integer Solution (SIS) | ML-KEM (Kyber), ML-DSA (Dilithium) | Standardized (FIPS 203, 204) | Standardized PQ replacement for key exchange and signatures. Deploy it as a hybrid with a classical scheme, so that security holds while one of the two holds. |
 | Hash-based signatures | One-time signatures + Merkle trees                                 | XMSS, SPHINCS+ (SLH-DSA)           | Standardized (FIPS 205)      | Stateful (XMSS) or stateless (SPHINCS+); conservative: depends on hash security assumptions |
 | Hash + FRI (STARKs)   | Hash collision resistance                                          | STARK proof systems                | N/A                          | Already deployed in Ethereum L2s; PQ-safe by construction                            |
 

@@ -4,7 +4,7 @@ status: ready
 last_reviewed: 2026-10-05
 
 use_case: private-stablecoins
-related_use_cases: [resilient-disbursement-rails, private-treasuries, private-tokenized-deposits]
+related_use_cases: [resilient-disbursement-rails, private-payments, private-treasuries, private-tokenized-deposits]
 
 primary_patterns:
   - pattern-shielding
@@ -81,6 +81,12 @@ A multinational bank executes daily institutional stablecoin transfers (USDC, EU
 - Adversarial-jurisdiction rail has no client-side ZK, no reliable internet, EAL4+ smartcard envelope
 - Organizational separation between identity-layer operator and field partner is mandatory for the disbursement rail
 
+### Variants
+
+This card also covers the broader [Private Payments](../use-cases/private-payments.md) use case. For tokenized deposits, the sub-approaches cover payment privacy on the shared ledger. The interbank leg and the link to core banking are in [Private Tokenized Deposits](../use-cases/private-tokenized-deposits.md). [Private ISO 20022](../patterns/pattern-private-iso20022.md) binds ISO 20022 instructions to a cash leg that settles privately. How CBDC privacy designs map onto these sub-approaches is an open question in the use case.
+
+Consumer retail adds merchant acceptance, chargebacks and dispute resolution. No sub-approach in this card covers these (open question 13).
+
 ## Approaches
 
 ### L1 Shielded Payments
@@ -131,6 +137,8 @@ example_vendors: [railgun]
 - Amount confidentiality must be cryptographically hidden across all observers (current designs leak via deposit/withdraw boundaries)
 
 **Implementation notes:** PoC implemented as a UTXO model with Noir / UltraHonk; dual-key (spending + viewing) architecture; attestation-gated entry via zero-knowledge proof of KYC Merkle inclusion (depth 20, ~1M participants). Multi-token transfers require same-token circuit constraints, so per-token pools are the working assumption.
+
+**Specifications:** [2/SHIELDED-POOL](https://specs.ethsystems.org/2/) · [3/ATTESTED-POOL](https://specs.ethsystems.org/3/)
 
 #### Benchmarks
 
@@ -425,3 +433,4 @@ Operate L1 Shielded Payments and Privacy L2 in tiers, bridging via cross-tier me
 10. **Smartcard Supply-Chain Attestation (Resilient Disbursement Rails).** Reproducible builds, multi-party applet-key signing, perso-bureau vetting against donor-policy CC composite evaluation requirements.
 11. **Cross-Cohort Metadata Leakage (Resilient Disbursement Rails).** Funder identity, cohort-size evolution, and round cadence fingerprint deployments; rotation policy unresolved.
 12. **Forced-Withdrawal Interaction (Resilient Disbursement Rails).** During an L1 escape hatch, can the recipient still hit an unlinkable destination, or does forced exit collapse to a public address?
+13. **Consumer Retail Disputes.** No sub-approach covers merchant acceptance, chargebacks or dispute resolution for consumer retail payments. How these work with shielded or privacy-L2 settlement is unresolved.
