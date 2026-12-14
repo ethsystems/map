@@ -110,3 +110,5 @@ Threat model:
 - [Aztec](../vendors/aztec.md)
 - [Exploring hardened shielded pools](https://ethsystems.org/blog/exploring-hardened-shielded-pools/)
 - [Shielded-pool extension PoC](https://github.com/ethsystems/pocs/tree/master/pocs/private-payment/shielded-pool-extension)
+- [2/SHIELDED-POOL](https://specs.ethsystems.org/2/)
+- [3/ATTESTED-POOL](https://specs.ethsystems.org/3/)
