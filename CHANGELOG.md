@@ -4,6 +4,7 @@ All notable changes to the EthSystems Map are documented here.
 
 ## [Unreleased]
 
+- fix(jurisdiction): refresh [Hong Kong](jurisdictions/hk-crypto-licensing.md) (to 14 December 2026) and [Singapore](jurisdictions/sg-MAS.md) (to 25 November 2026). Hong Kong adds the Virtual Asset Services Legislation (Amendment) Bill 2026, the first secondary trading of tokenised SFC-authorised funds and CARF, and drops the H2 2026 HKD-stablecoin and unsourced token-classification bullets; Singapore records the stablecoin consultation as closed with no bill yet, and adds tokenised MAS Bills on SG Digital Ledger, Project Simbolon (EUR/SGD PvP across separate wholesale CBDC ledgers using zero-knowledge proofs), BLOOM's expansion and CARF ([#224](https://github.com/ethsystems/map/pull/224))
 - docs: link [specs](https://specs.ethsystems.org) from related cards
 - fix(vendor): [iExec](vendors/iexec.md) moves from Intel SGX to Intel TDX Trust Domains and Arbitrum mainnet, after iExec removed SGX/SCONE support in April 2026; drops two SGX-only risk lines ([#228](https://github.com/ethsystems/map/pull/228))
 - feat(approach): [Private Oracles](approaches/approach-private-oracles.md), filling the "Approach TBD" gap on [Private Oracles](use-cases/private-oracles.md). Compares private information retrieval (concept), TEE-served encrypted queries (documented) and batched delivery with anchored provenance (documented). ([#227](https://github.com/ethsystems/map/pull/227))
