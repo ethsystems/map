@@ -13,6 +13,9 @@ open_source_implementations:
   - url: https://github.com/ethereum/anon-rpc
     description: "anon-rpc: draft standard for routing wallet RPC calls through a sandboxed, hash-pinned anonymizing-network client (Tor, Nym, Nox)"
     language: TypeScript
+  - url: https://github.com/orochi-network/private-eth-getbalance
+    description: "Private eth_getBalance: proof of concept for private ETH balance lookups over Ethereum mainnet state, using keyword PIR"
+    language: Rust
 ---
 
 # Approach: Private Read

@@ -58,6 +58,9 @@ open_source_implementations:
   - url: https://github.com/google/private-membership/tree/main/research/InsPIRe
     description: "InsPIRe, Google research single-server PIR"
     language: "C++"
+  - url: https://github.com/orochi-network/IKPIR
+    description: "RisePIR, keyword PIR with in-place database updates (Ninh, CANS 2026)"
+    language: "Rust"
 ---
 
 ## Intent

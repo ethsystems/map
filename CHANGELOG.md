@@ -4,6 +4,7 @@ All notable changes to the EthSystems Map are documented here.
 
 ## [Unreleased]
 
+- feat(vendor): add [Orochi Network](vendors/orochi-network.md) with Private eth_getBalance, a proof of concept for private ETH balance lookups using keyword PIR. Also listed in [Private Information Retrieval](patterns/pattern-private-information-retrieval.md), [Private Read](approaches/approach-private-read.md) and [Data & Oracles](domains/data-oracles.md). ([#230](https://github.com/ethsystems/map/pull/230))
 - docs: link [specs](https://specs.ethsystems.org) from related cards
 - fix(vendor): [iExec](vendors/iexec.md) moves from Intel SGX to Intel TDX Trust Domains and Arbitrum mainnet, after iExec removed SGX/SCONE support in April 2026; drops two SGX-only risk lines ([#228](https://github.com/ethsystems/map/pull/228))
 - feat(approach): [Private Oracles](approaches/approach-private-oracles.md), filling the "Approach TBD" gap on [Private Oracles](use-cases/private-oracles.md). Compares private information retrieval (concept), TEE-served encrypted queries (documented) and batched delivery with anchored provenance (documented). ([#227](https://github.com/ethsystems/map/pull/227))
