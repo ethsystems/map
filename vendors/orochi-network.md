@@ -8,7 +8,7 @@ maturity: PoC
 
 ## What it is
 
-Private eth_getBalance from Orochi Network lets a user look up an Ethereum mainnet balance without telling the server which address they asked about. It is a proof of concept built on RisePIR, a practical keyword private information retrieval (PIR) scheme proposed in an Orochi Network [research paper](https://eprint.iacr.org/2026/2082).
+Private eth_getBalance from Orochi Network lets a user look up an Ethereum mainnet balance without telling the server which address they asked about. It is a proof of concept built on RisePIR, a keyword private information retrieval (PIR) scheme that applies database updates in place. Orochi Network proposed it in a [research paper](https://eprint.iacr.org/2026/2082).
 
 ## Fits with patterns
 
@@ -25,7 +25,7 @@ Private eth_getBalance from Orochi Network lets a user look up an Ethereum mainn
 
 - **Server:** stores a key-value database that maps each account to its ETH balance. It follows finalized blocks, updates only the balances that changed, and publishes those changes as a small update for clients.
 - **Client:** runs on the user's machine and works like a normal JSON-RPC endpoint.
-  - **First run:** the client downloads the hint, a public file computed from the database, and uses it to decrypt answers. The hint is the same for every user, so it reveals nothing about them.
+  - **First run:** the client downloads the hint, a public file computed from the database, and uses it to decrypt answers. The hint is the same for every user, so its content says nothing about them.
   - **Balance lookup:** the client encrypts the address into a query. The server computes on its whole database and returns an encrypted answer, which the client decrypts on the user's machine.
   - **New blocks:** the client keeps the same hint. It downloads the server's small updates and applies them to get the current balance.
 
@@ -47,10 +47,10 @@ Related use case: [Private Read](../use-cases/private-read.md). Related RFP: [Pr
 
 ## Technical details
 
-- **Cryptography:** keyword PIR, which finds a record by its key (here, an address). Its privacy rests on the Learning With Errors (LWE) problem, which is believed to resist quantum computers. The paper sets the parameters for 128-bit security. See also [Post-Quantum Threats](../domains/post-quantum.md).
+- **Cryptography:** keyword PIR, which finds a record by its key (here, an address). Its privacy rests on the Learning With Errors (LWE) problem, which is believed to resist quantum computers. The [paper](https://eprint.iacr.org/2026/2082) (Section 6.3) sets the parameters for 128-bit classical security, using the lattice estimator with the ADPS16 cost model. See also [Post-Quantum Threats](../domains/post-quantum.md).
 - **Method:** `eth_getBalance` on Ethereum mainnet, at a finalized block (about 13 to 19 minutes behind the chain head)
 - **Code:** Rust, Apache-2.0
-- **Measured performance** with 204.7 million accounts on a 16-vCPU cloud server ([full results](https://github.com/orochi-network/private-eth-getbalance/blob/main/docs/deployment-numbers.md)):
+- **Measured performance**, reported by Orochi Network from a 2026-09-03 run, with 204.7 million accounts on a 16-vCPU cloud server ([full results](https://github.com/orochi-network/private-eth-getbalance/blob/main/docs/deployment-numbers.md)):
   - One private query: about 0.7 seconds from a nearby cloud machine, of which about 0.6 seconds is server computation. A separate test from a home laptop in Vietnam took about 2.2 seconds.
   - Traffic: about 435 KB each way per query, plus about 11 KB for each block since the last query
   - One block update: about 6 ms, compared with about 29 seconds to repeat the setup
@@ -59,21 +59,22 @@ Related use case: [Private Read](../use-cases/private-read.md). Related RFP: [Pr
 
 ## Strengths
 
-- **Cryptographic privacy:** encryption hides the address, even from a server that keeps logs. The scheme needs one server, so there is no non-collusion assumption.
-- **Sub-second answers:** a private query over 204.7 million accounts takes about 0.7 seconds from a nearby cloud machine
-- **Cheap block updates:** milliseconds per block, instead of repeating the setup
+- **Cryptographic privacy:** encryption hides the address from a server that follows the protocol, even if it keeps logs. The scheme needs one server, so there is no non-collusion assumption.
+- **Query latency:** one private query over 204.7 million accounts takes about 0.7 seconds from a nearby cloud machine, with no other queries in flight
+- **Incremental block updates:** the server applies a block in milliseconds, instead of repeating the setup
 - **No special hardware:** the server runs on CPUs, without a GPU or trusted hardware
 - **Open source:** anyone can read the code and run their own server
 
 ## Risks and open questions
 
 - **Balances are not proven:** the client cannot detect a wrong balance, whether it comes from a dishonest server or from an error in the server's data sources. Verifiable answers are future work.
-- **Privacy assumes the server follows the protocol:** a server that sends bad answers on purpose and watches whether the client retries can learn something about the queried address.
+- **Privacy assumes the server follows the protocol:** a server can send bad answers on purpose and watch for a second query. A user, wallet or script that retries after an error can then leak something about the queried address.
 - **Single operator:** whoever runs the server can refuse or delay service. The exit is to run your own.
 - **Timing:** a query made seconds after a transaction can hint at the address, even though the query is encrypted.
 - **Large download:** the hint is 554 MB. A client needs a fresh copy if it makes no query for about two hours, and after a day or more of continuous use.
 - **Browser client:** the user also has to trust the site that serves the page.
 - **Cost at scale:** one query keeps the 16-vCPU server busy for about 0.6 seconds. Performance with many users has not been measured.
+- **No external audit:** neither the service nor the IKPIR library has had an external audit. An [internal security review](https://github.com/orochi-network/private-eth-getbalance/issues/83) is public.
 
 ## Links
 
