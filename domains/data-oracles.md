@@ -22,3 +22,4 @@ description: "Bind onchain logic to signed facts while keeping the underlying so
 - [Flashbots](../vendors/flashbots.md)
 - [iExec](../vendors/iexec.md)
 - [Fairblock](../vendors/fairblock.md)
+- [Orochi Network](../vendors/orochi-network.md)
