@@ -31,8 +31,8 @@ crops_context:
 
 post_quantum:
   risk: high
-  vector: "UltraHonk verification is pairing-based over BN254 with KZG commitments, which a CRQC breaks. Forged proofs would let an attacker manufacture allow verdicts against any registered domain. Policy commitments themselves are hash-based and hold up better than the proof system that opens them."
-  mitigation: "Move the proving program to a hash-based system with no trusted setup. The reference implementation already carries an SP1 program alongside the Noir circuit, which is the practical migration route. See [Post-Quantum Threats](../domains/post-quantum.md)."
+  vector: "UltraHonk verification is pairing-based over BN254 with KZG commitments. A CRQC breaks this, and the Ethereum Foundation warned in December 2026 that BN254 should now be treated as insecure against classical attackers too. Forged proofs would let an attacker manufacture allow verdicts against any registered domain. Policy commitments themselves are hash-based and hold up better than the proof system that opens them."
+  mitigation: "Move the on-chain check to a hash-based proof system with no trusted setup. The reference repository also holds an early SP1 sketch, but SP1 wraps its STARK in a Groth16 or PLONK proof over BN254 for EVM verification, so SP1 does not remove the BN254 dependency unless its on-chain proof is hash-based too. See [Post-Quantum Threats](../domains/post-quantum.md)."
 
 visibility:
   counterparty: []
