@@ -128,6 +128,9 @@
     },
     {
       "pattern": "^https://forum\\.l2beat\\.com/t/the-data-availability-risk-framework/318"
+    },
+    {
+      "pattern": "^https://www\\.bsp\\.gov\\.ph/Regulations/Issuances/"
     }
   ],
   "httpHeaders": [
