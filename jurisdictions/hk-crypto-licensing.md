@@ -37,3 +37,5 @@ Under "One Country, Two Systems," Hong Kong runs a separate, progressive regime,
 - [First secondary trading of tokenised SFC-authorised funds (SFC)](https://apps.sfc.hk/edistributionWeb/gateway/EN/news-and-announcements/news/doc?refNo=26PR174)
 - [CARF and amended CRS bill passed (HKSAR Government)](https://www.info.gov.hk/gia/general/202611/04/P2026110400310.htm)
 - [AMLO Guidance (HKMA)](https://www.hkma.gov.hk/eng/key-functions/banking/anti-money-laundering-and-counter-financing-of-terrorism/ordinances-statutory-guidelines/)
+- [Jurisdiction: Japan / FSA](jp-FSA.md)
+- [Jurisdiction: South Korea / FSC](kr-FSC.md)

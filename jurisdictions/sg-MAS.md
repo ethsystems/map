@@ -38,3 +38,5 @@ Singapore is permissive toward digital asset activity and heavily licensed in ho
 - [CARF e-Tax Guide (IRAS)](https://www.iras.gov.sg/docs/default-source/e-tax/carf-e-tax-guide.pdf?Status=Master&sfvrsn=1d69b717_4)
 - [Jurisdiction: Indonesia / OJK (Digital Financial Assets)](./id-OJK.md)
 - [Jurisdiction: Hong Kong SAR (HK)](./hk-crypto-licensing.md)
+- [Jurisdiction: Japan / FSA](./jp-FSA.md)
+- [Jurisdiction: South Korea / FSC](./kr-FSC.md)
