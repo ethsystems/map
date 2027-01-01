@@ -34,3 +34,4 @@ description: "Move value with stakeholder-scoped visibility, from institutional 
 - [Privacy Pools](../vendors/privacypools.md)
 - [Fairblock](../vendors/fairblock.md)
 - [Inco](../vendors/inco.md)
+- [Soda Labs](../vendors/soda-labs.md)

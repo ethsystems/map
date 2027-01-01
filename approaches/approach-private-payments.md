@@ -318,6 +318,8 @@ example_vendors: [taceo-merces]
 - Sender or receiver anonymity is required
 - Honest-majority assumption is incompatible with the threat model
 
+**Related MPC implementation:** [Soda Labs](../vendors/soda-labs.md) provides ERC-7984 confidential tokens through Bubble, a privacy layer that uses garbled-circuit MPC on public EVM chains. Amounts and balances are encrypted with standard AES, and addresses remain visible. This implementation is separate from the co-SNARK design described above.
+
 ### Resilient Disbursement Rails
 
 ```yaml
